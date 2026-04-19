@@ -185,12 +185,14 @@ async def get_plan_history(user_id: str):
         return []
 
     cursor = db["user_plans"].find(
-        {"user_id": user_id},
-        {"_id": 0} # Exclude internal ID
+        {"user_id": user_id}
+        # _id included so we can expose it as 'id' for the plan detail route
     ).sort("created_at", -1).limit(5)
 
     history = []
     async for doc in cursor:
+        # Expose MongoDB _id as a string 'id' field for frontend navigation
+        doc["id"] = str(doc.pop("_id"))
         if isinstance(doc.get("created_at"), datetime):
             doc["created_at"] = doc["created_at"].isoformat()
         if isinstance(doc.get("reviewed_at"), datetime):

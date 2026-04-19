@@ -110,7 +110,12 @@ export default function PatientDashboard() {
               <div className="space-y-4">
                 {planHistory.length > 0 ? (
                   planHistory.map((plan, idx) => (
-                    <div key={idx} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <Link
+                      key={idx}
+                      to={`/patient/plan/${plan.id}`}
+                      className="block bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:border-emerald-200 transition-all relative overflow-hidden group cursor-pointer transform hover:-translate-y-0.5"
+                      id={`plan-card-${idx}`}
+                    >
                       <div className="absolute top-0 right-0 p-3">
                          <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-emerald-500 transition-colors" />
                       </div>
@@ -119,7 +124,7 @@ export default function PatientDashboard() {
                            {plan.dosha_focus}
                          </span>
                       </div>
-                      <h3 className="font-bold text-gray-800 text-lg mb-2">{plan.title}</h3>
+                      <h3 className="font-bold text-gray-800 text-lg mb-2 pr-8">{plan.title}</h3>
                       <div className="flex items-center gap-4 text-xs font-medium text-gray-400">
                          <span className="flex items-center gap-1">
                            <Calendar className="w-3 h-3" />
@@ -129,7 +134,10 @@ export default function PatientDashboard() {
                            {plan.is_doctor_vetted ? "✓ Doctor Vetted" : "🕒 AI Generated"}
                          </span>
                       </div>
-                    </div>
+                      <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="text-xs font-bold text-emerald-600">View full plan →</span>
+                      </div>
+                    </Link>
                   ))
                 ) : (
                   <div className="bg-emerald-50/50 border-2 border-dashed border-emerald-100 rounded-2xl p-10 text-center">

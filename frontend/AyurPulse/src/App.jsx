@@ -16,6 +16,7 @@ import UncheckedPlans from './pages/UncheckedPlans';
 import ReviewedPlans from './pages/ReviewedPlans';
 import DoctorPlanEditor from './pages/DoctorPlanEditor';
 import PatientRecords from './pages/PatientRecords';
+import PatientPlanView from './pages/PatientPlanView';
 
 
 
@@ -36,6 +37,7 @@ const App = () => {
               <Route path='/patient-dashboard' element={<PatientDashboard />} />
               <Route path='/analysis' element={<AiAnalysis />} />
               <Route path='/shops' element={<NearbyShops />} />
+              <Route path='/patient/plan/:plan_id' element={<PatientPlanView />} />
             </Route>
 
             {/* Protected Routes for Doctor */}

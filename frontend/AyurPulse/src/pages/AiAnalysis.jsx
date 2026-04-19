@@ -97,9 +97,9 @@ export default function AiAnalysis() {
       });
 
       const data = response.data;
-      
+
       // Find the highest confidence for the main display
-      const maxConfidence = data.all_probabilities.length > 0 
+      const maxConfidence = data.all_probabilities.length > 0
         ? Math.max(...data.all_probabilities.map(p => p.confidence))
         : 0;
 
@@ -480,8 +480,8 @@ export default function AiAnalysis() {
                   </div>
                 </div>
                 <button
-                   onClick={() => window.print()}
-                   className="hidden sm:block px-4 py-2 border border-emerald-200 text-emerald-700 rounded-lg hover:bg-emerald-50 text-sm font-bold"
+                  onClick={() => window.print()}
+                  className="hidden sm:block px-4 py-2 border border-emerald-200 text-emerald-700 rounded-lg hover:bg-emerald-50 text-sm font-bold"
                 >
                   Save as PDF / Print
                 </button>
@@ -497,81 +497,123 @@ export default function AiAnalysis() {
                   <div key={day.day} className="border-l-4 border-emerald-500 pl-6 py-2 relative">
                     <div className="absolute -left-[9px] top-4 w-4 h-4 bg-emerald-500 rounded-full shadow-sm shadow-emerald-200"></div>
                     <div className="mb-6">
-                       <h4 className="text-2xl font-bold text-gray-900 flex items-center">
-                         Day {day.day}: <span className="text-emerald-700 ml-2">{day.theme}</span>
-                       </h4>
+                      <h4 className="text-2xl font-bold text-gray-900 flex items-center">
+                        Day {day.day}: <span className="text-emerald-700 ml-2">{day.theme}</span>
+                      </h4>
                     </div>
 
+                    {day.tip && (
+                      <div className="mb-6 flex items-start gap-3 p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100">
+                        <span className="text-xl">💡</span>
+                        <p className="text-sm text-emerald-800 font-semibold leading-relaxed">{day.tip}</p>
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                       <div className="space-y-6">
-                         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                              <span className="mr-2">🌅</span> Morning Routine ({day.morning.time})
-                            </h5>
-                            <ul className="space-y-2">
-                              {day.morning.routine.map((r, i) => (
-                                <li key={i} className="text-gray-700 text-sm flex items-start italic">
-                                   <span className="mr-2 opacity-40">•</span> {r}
-                                </li>
-                              ))}
-                            </ul>
+                      <div className="space-y-6">
+                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                            <span className="mr-2">🌅</span> Morning Routine ({day.morning.time})
+                          </h5>
+                          <ul className="space-y-2">
+                            {day.morning.routine.map((r, i) => (
+                              <li key={i} className="text-gray-700 text-sm flex items-start italic">
+                                <span className="mr-2 opacity-40">•</span> {r}
+                              </li>
+                            ))}
+                          </ul>
+                          {day.morning.ingredients?.length > 0 && (
                             <div className="mt-4 pt-4 border-t border-gray-50">
                               <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
                               <p className="text-gray-800 font-medium text-sm">{day.morning.ingredients.join(", ")}</p>
                             </div>
-                         </div>
-
-                         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                              <span className="mr-2">🧘</span> Yoga & Wellness
-                            </h5>
-                            <p className="text-gray-700 text-sm font-medium">{day.yoga}</p>
-                         </div>
-                       </div>
-
-                       <div className="space-y-6">
-                         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                              <span className="mr-2">🥗</span> Diet Plan
-                            </h5>
-                            <div className="space-y-3">
-                               <div>
-                                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Breakfast:</span>
-                                 <p className="text-gray-700 text-sm font-medium leading-tight">{day.diet.breakfast}</p>
-                               </div>
-                               <div>
-                                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Lunch & Dinner:</span>
-                                 <p className="text-gray-700 text-sm font-medium leading-tight">{day.diet.lunch} / {day.diet.dinner}</p>
-                               </div>
-                               <div className="p-2 bg-rose-50 rounded-lg">
-                                 <span className="text-[10px] font-bold text-rose-400 uppercase tracking-tighter">Avoid:</span>
-                                 <p className="text-rose-700 text-xs font-bold">{day.diet.avoid.join(", ")}</p>
-                               </div>
+                          )}
+                          {day.morning.procedure?.length > 0 && (
+                            <div className="mt-4 pt-4 border-t border-gray-50">
+                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Procedure</p>
+                              <ol className="space-y-2">
+                                {day.morning.procedure.map((step, i) => (
+                                  <li key={i} className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
+                                    <span className="font-bold text-gray-500">{i + 1}.</span> {step.replace(/^\d+\.\s*/, '')}
+                                  </li>
+                                ))}
+                              </ol>
                             </div>
-                         </div>
+                          )}
+                        </div>
 
-                         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                              <span className="mr-2">🌙</span> Night Routine ({day.evening.time})
-                            </h5>
-                            <p className="text-gray-700 text-sm font-medium mb-3 italic">{day.evening.routine.join(", ")}</p>
-                            <p className="text-xs text-gray-500 font-semibold leading-relaxed p-3 bg-gray-50 rounded-xl">
-                              {day.evening.procedure.join(" ")}
-                            </p>
-                         </div>
-                       </div>
+                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                            <span className="mr-2">🧘</span> Yoga & Wellness
+                          </h5>
+                          <p className="text-gray-700 text-sm font-medium">{day.yoga}</p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-6">
+                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                            <span className="mr-2">🥗</span> Diet Plan
+                          </h5>
+                          <div className="space-y-3">
+                            <div>
+                              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Breakfast:</span>
+                              <p className="text-gray-700 text-sm font-medium leading-tight">{day.diet.breakfast}</p>
+                            </div>
+                            <div>
+                              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Lunch & Dinner:</span>
+                              <p className="text-gray-700 text-sm font-medium leading-tight">{day.diet.lunch} / {day.diet.dinner}</p>
+                            </div>
+                            <div className="p-2 bg-rose-50 rounded-lg">
+                              <span className="text-[10px] font-bold text-rose-400 uppercase tracking-tighter">Avoid:</span>
+                              <p className="text-rose-700 text-xs font-bold">{day.diet.avoid.join(", ")}</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                            <span className="mr-2">🌙</span> Night Routine ({day.evening.time})
+                          </h5>
+                          <ul className="space-y-2">
+                            {day.evening.routine.map((r, i) => (
+                              <li key={i} className="text-gray-700 text-sm flex items-start italic">
+                                <span className="mr-2 opacity-40">•</span> {r}
+                              </li>
+                            ))}
+                          </ul>
+                          {day.evening.ingredients?.length > 0 && (
+                            <div className="mt-4 pt-4 border-t border-gray-50">
+                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
+                              <p className="text-gray-800 font-medium text-sm">{day.evening.ingredients.join(", ")}</p>
+                            </div>
+                          )}
+                          {day.evening.procedure?.length > 0 && (
+                            <div className="mt-4 pt-4 border-t border-gray-50">
+                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Procedure</p>
+                              <ol className="space-y-2">
+                                {day.evening.procedure.map((step, i) => (
+                                  <li key={i} className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
+                                    <span className="font-bold text-gray-500">{i + 1}.</span> {step.replace(/^\d+\.\s*/, '')}
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
 
               <div className="mt-16 pt-10 border-t-2 border-emerald-100 flex justify-center">
-                 <button
-                   onClick={() => { removeImage(); setStep('UPLOAD'); }}
-                   className="px-12 py-4 bg-emerald-900 text-white font-bold rounded-full hover:bg-emerald-800 shadow-xl transition-all"
-                 >
-                   Finish and Back Home
-                 </button>
+                <button
+                  onClick={() => { removeImage(); setStep('UPLOAD'); }}
+                  className="px-12 py-4 bg-emerald-900 text-white font-bold rounded-full hover:bg-emerald-800 shadow-xl transition-all"
+                >
+                  Finish and Back Home
+                </button>
               </div>
             </div>
           )}
