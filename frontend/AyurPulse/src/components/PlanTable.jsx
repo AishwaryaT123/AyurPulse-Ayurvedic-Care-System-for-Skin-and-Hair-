@@ -5,8 +5,9 @@ export default function PlanTable({ title, plans, loading, emptyMessage }) {
   const navigate = useNavigate();
 
   const handleRowClick = (plan) => {
-    // Navigate and pass the entire plan state to avoid needing a single fetch endpoint
-    navigate(`/doctor/plan/${plan.id || plan.plan_id}`, { state: { plan } });
+    // Navigate with type query param so editor knows which backend to hit on refresh
+    const planType = plan.type || 'skin';
+    navigate(`/doctor/plan/${plan.id || plan.plan_id}?type=${planType}`, { state: { plan } });
   };
 
   return (
@@ -25,7 +26,7 @@ export default function PlanTable({ title, plans, loading, emptyMessage }) {
             <thead>
               <tr>
                 <th className="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  Plan ID
+                  Patient
                 </th>
                 <th className="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                   Title / Focus
@@ -46,7 +47,8 @@ export default function PlanTable({ title, plans, loading, emptyMessage }) {
                   className="hover:bg-emerald-50 cursor-pointer transition-colors"
                 >
                   <td className="px-5 py-4 border-b border-gray-200 text-sm">
-                    <p className="text-gray-900 whitespace-no-wrap font-mono text-xs">{(plan.id || plan.plan_id).substring(0, 8)}...</p>
+                    <p className="text-gray-900 whitespace-no-wrap font-bold">{plan.patient_name || "Unknown Patient"}</p>
+                    <p className="text-gray-400 whitespace-no-wrap text-[10px]">{plan.patient_email || "N/A"}</p>
                   </td>
                   <td className="px-5 py-4 border-b border-gray-200 text-sm">
                     <p className="text-gray-900 whitespace-no-wrap font-medium">{plan.title}</p>

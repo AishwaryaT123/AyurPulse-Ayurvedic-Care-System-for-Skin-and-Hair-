@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useSearchParams } from "react-router-dom";
 import api from '../api/axiosConfig';
 import {
   ArrowLeft,
@@ -96,7 +97,7 @@ function DayCard({ day }) {
         </div>
         <div className="flex items-center gap-3">
           <span className="hidden sm:block text-xs font-semibold text-emerald-600 bg-emerald-50 rounded-full px-3 py-1 border border-emerald-100">
-            💡 {day.tip.slice(0, 40)}…
+            💡 {(day.tip || "").slice(0, 40)}…
           </span>
           {open ? (
             <ChevronUp className="w-5 h-5 text-gray-400 group-hover:text-emerald-500 transition-colors flex-shrink-0" />
@@ -337,6 +338,8 @@ function WeeklySummaryCard({ summary }) {
 export default function PatientPlanView() {
   const { plan_id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const planType = searchParams.get('type') || 'skin';
 
   const [plan, setPlan] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -347,7 +350,9 @@ export default function PatientPlanView() {
       try {
         setLoading(true);
         setError(null);
-        const res = await api.get(`/plan/${plan_id}`);
+        // Route to correct endpoint based on type
+        const endpoint = planType === 'hair' ? `/hair/plan/${plan_id}` : `/plan/${plan_id}`;
+        const res = await api.get(endpoint);
         setPlan(res.data);
       } catch (err) {
         const msg =
@@ -359,7 +364,7 @@ export default function PatientPlanView() {
       }
     };
     fetchPlan();
-  }, [plan_id]);
+  }, [plan_id, planType]);
 
   /* ── Loader ── */
   if (loading) {
@@ -400,22 +405,26 @@ export default function PatientPlanView() {
 
   if (!plan) return null;
 
-  const dosha = plan.dosha_focus || '';
+  const dosha = plan.dosha_focus || 'Ayurvedic Wellness';
   const gradientClass = doshaColor(dosha);
   const hasDoctor = plan.doctor_name || plan.doctor_notes;
-  const createdDate = plan.created_at
-    ? new Date(plan.created_at).toLocaleDateString('en-IN', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
+
+  // Handle different timestamp field names between MongoDB and SQLite
+  const rawDate = plan.created_at || plan.timestamp;
+  const createdDate = rawDate
+    ? new Date(rawDate).toLocaleDateString('en-IN', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
     : 'N/A';
+
   const reviewedDate = plan.reviewed_at
     ? new Date(plan.reviewed_at).toLocaleDateString('en-IN', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
     : null;
 
   return (
@@ -432,16 +441,12 @@ export default function PatientPlanView() {
           Back to Dashboard
         </button>
 
-        {/* ══════════════════════════════════════════════
-            HERO — Plan Overview
-        ══════════════════════════════════════════════ */}
+        {/* HERO — Plan Overview */}
         <div className={`relative bg-gradient-to-br ${gradientClass} rounded-3xl p-8 text-white shadow-2xl overflow-hidden`}>
-          {/* Decorative bubbles */}
           <div className="absolute -top-10 -right-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-8 w-36 h-36 bg-white/5 rounded-full blur-2xl pointer-events-none" />
 
           <div className="relative z-10">
-            {/* Status badge row */}
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <StatusBadge
                 isVetted={plan.is_doctor_vetted}
@@ -453,13 +458,12 @@ export default function PatientPlanView() {
             </div>
 
             <h1 className="text-3xl md:text-4xl font-extrabold leading-tight mb-3">
-              {plan.title}
+              {plan.title || "Your Ayurvedic Plan"}
             </h1>
             <p className="text-white/80 text-base leading-relaxed max-w-2xl mb-8">
               {plan.overview}
             </p>
 
-            {/* Metadata pills */}
             <div className="flex flex-wrap gap-4">
               <div className="flex items-center gap-2 bg-white/15 border border-white/20 backdrop-blur-sm rounded-full px-4 py-2">
                 {doshaIcon(dosha)}
@@ -481,9 +485,7 @@ export default function PatientPlanView() {
           </div>
         </div>
 
-        {/* ══════════════════════════════════════════════
-            CONDITION + PERSONALIZATION NOTES
-        ══════════════════════════════════════════════ */}
+        {/* CONDITION + PERSONALIZATION NOTES */}
         {(plan.personalization_notes?.length > 0) && (
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <div className="flex items-center gap-3 mb-5">
@@ -510,15 +512,12 @@ export default function PatientPlanView() {
           </div>
         )}
 
-        {/* ══════════════════════════════════════════════
-            DOCTOR SECTION
-        ══════════════════════════════════════════════ */}
+        {/* ── Doctor Section ── */}
         {hasDoctor && (
-          <div className={`rounded-2xl border p-6 shadow-sm ${
-            plan.is_doctor_vetted
+          <div className={`rounded-2xl border p-6 shadow-sm ${plan.is_doctor_vetted
               ? 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200'
               : 'bg-white border-gray-100'
-          }`}>
+            }`}>
             <div className="flex items-center gap-3 mb-5">
               <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
                 <User className="w-5 h-5 text-blue-600" />
@@ -567,21 +566,10 @@ export default function PatientPlanView() {
                 </p>
               </div>
             )}
-
-            {plan.is_doctor_modified && (
-              <div className="mt-4 flex items-center gap-2 p-3 bg-purple-50 border border-purple-100 rounded-xl">
-                <ShieldCheck className="w-4 h-4 text-purple-500 flex-shrink-0" />
-                <p className="text-xs font-semibold text-purple-700">
-                  This plan was reviewed and adjusted by your doctor to better suit your health profile.
-                </p>
-              </div>
-            )}
           </div>
         )}
 
-        {/* ══════════════════════════════════════════════
-            7-DAY PLAN — Expandable Days
-        ══════════════════════════════════════════════ */}
+        {/* 7-DAY PLAN — Expandable Days */}
         <div>
           <div className="flex items-center gap-3 mb-5">
             <div className="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center">
@@ -593,31 +581,50 @@ export default function PatientPlanView() {
           </div>
 
           <div className="space-y-4">
-            {plan.days?.map((day) => (
-              <DayCard key={day.day} day={day} />
-            ))}
+            {plan.days?.map((day) => {
+              // Normalize data differences between Skin and Hair plans
+              const morning = day.morning || day.morning_routine || {};
+              const evening = day.evening || day.night_routine || {};
+              const routineSteps = morning.steps || morning.routine || [];
+              const eveningSteps = evening.steps || evening.routine || [];
+              
+              // Handle diet mapping (legacy lunch_dinner vs new lunch/dinner)
+              const lunch = day.diet.lunch || day.diet.lunch_dinner || "";
+              const dinner = day.diet.dinner || day.diet.lunch_dinner || "";
+              const lunchDinner = day.diet.lunch_dinner || (day.diet.lunch && day.diet.dinner ? `${day.diet.lunch} / ${day.diet.dinner}` : '');
+              
+              const wellness = day.wellness || day.yoga || '';
+              const tip = day.tip || (morning.tips && morning.tips[0]) || (evening.tips && evening.tips[0]) || "Follow this daily routine for best results.";
+              
+              const normalizedDay = {
+                ...day,
+                morning: { ...morning, routine: routineSteps, time: morning.time || "Morning" },
+                evening: { ...evening, routine: eveningSteps, time: evening.time || "Night" },
+                diet: { ...day.diet, lunch, dinner, lunch_dinner: lunchDinner },
+                yoga: wellness,
+                theme: day.theme || day.title,
+                tip: tip
+              };
+              return <DayCard key={day.day} day={normalizedDay} />;
+            })}
           </div>
         </div>
 
-        {/* ══════════════════════════════════════════════
-            WEEKLY SUMMARY
-        ══════════════════════════════════════════════ */}
+        {/* WEEKLY SUMMARY */}
         {plan.weekly_summary && (
           <WeeklySummaryCard summary={plan.weekly_summary} />
         )}
 
-        {/* ── Footer CTA ── */}
+        {/* Footer CTA */}
         <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
           <button
             onClick={() => window.print()}
-            id="print-plan-btn"
             className="px-8 py-3 rounded-full border-2 border-emerald-200 text-emerald-700 font-bold hover:bg-emerald-50 hover:border-emerald-400 transition-all text-sm"
           >
             🖨️ Print / Save as PDF
           </button>
           <Link
             to="/analysis"
-            id="new-analysis-btn"
             className="px-8 py-3 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-500 shadow-lg shadow-emerald-200 transition-all text-sm text-center transform hover:-translate-y-0.5"
           >
             Start New Analysis →

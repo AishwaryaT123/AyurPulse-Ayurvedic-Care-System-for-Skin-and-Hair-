@@ -1,0 +1,201 @@
+record_id,condition,dominant_dosha,recommended_herbs,ayurvedic_remedy,diet_recommendation,lifestyle_tips
+1,Dandruff,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for dandruff case 1,Vata supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+2,Dandruff,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for dandruff case 2,Vata supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+3,Dandruff,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for dandruff case 3,Vata supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+4,Dandruff,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for dandruff case 4,Vata supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+5,Dandruff,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for dandruff case 5,Vata supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+6,Dandruff,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for dandruff case 6,Vata supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+7,Dandruff,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for dandruff case 7,Vata supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+8,Dandruff,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for dandruff case 8,Vata supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+9,Dandruff,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for dandruff case 9,Vata supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+10,Dandruff,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for dandruff case 10,Vata supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+11,Dandruff,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for dandruff case 11,Vata supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+12,Dandruff,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for dandruff case 12,Vata supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+13,Dandruff,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for dandruff case 13,Vata supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+14,Dandruff,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for dandruff case 14,Vata supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+15,Dandruff,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for dandruff case 15,Vata supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+16,Dandruff,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for dandruff case 16,Vata supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+17,Dandruff,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for dandruff case 17,Vata supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+18,Dandruff,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for dandruff case 18,Vata supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+19,Dandruff,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for dandruff case 19,Vata supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+20,Dandruff,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for dandruff case 20,Vata supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+21,Hair Fall,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for hair fall case 1,Vata supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+22,Hair Fall,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for hair fall case 2,Vata supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+23,Hair Fall,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for hair fall case 3,Vata supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+24,Hair Fall,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for hair fall case 4,Vata supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+25,Hair Fall,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for hair fall case 5,Vata supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+26,Hair Fall,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for hair fall case 6,Vata supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+27,Hair Fall,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for hair fall case 7,Vata supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+28,Hair Fall,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for hair fall case 8,Vata supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+29,Hair Fall,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for hair fall case 9,Vata supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+30,Hair Fall,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for hair fall case 10,Vata supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+31,Hair Fall,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for hair fall case 11,Vata supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+32,Hair Fall,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for hair fall case 12,Vata supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+33,Hair Fall,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for hair fall case 13,Vata supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+34,Hair Fall,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for hair fall case 14,Vata supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+35,Hair Fall,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for hair fall case 15,Vata supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+36,Hair Fall,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for hair fall case 16,Vata supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+37,Hair Fall,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for hair fall case 17,Vata supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+38,Hair Fall,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for hair fall case 18,Vata supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+39,Hair Fall,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for hair fall case 19,Vata supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+40,Hair Fall,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for hair fall case 20,Vata supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+41,Dry Scalp,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for dry scalp case 1,Vata supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+42,Dry Scalp,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for dry scalp case 2,Vata supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+43,Dry Scalp,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for dry scalp case 3,Vata supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+44,Dry Scalp,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for dry scalp case 4,Vata supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+45,Dry Scalp,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for dry scalp case 5,Vata supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+46,Dry Scalp,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for dry scalp case 6,Vata supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+47,Dry Scalp,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for dry scalp case 7,Vata supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+48,Dry Scalp,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for dry scalp case 8,Vata supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+49,Dry Scalp,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for dry scalp case 9,Vata supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+50,Dry Scalp,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for dry scalp case 10,Vata supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+51,Dry Scalp,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for dry scalp case 11,Vata supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+52,Dry Scalp,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for dry scalp case 12,Vata supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+53,Dry Scalp,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for dry scalp case 13,Vata supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+54,Dry Scalp,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for dry scalp case 14,Vata supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+55,Dry Scalp,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for dry scalp case 15,Vata supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+56,Dry Scalp,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for dry scalp case 16,Vata supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+57,Dry Scalp,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for dry scalp case 17,Vata supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+58,Dry Scalp,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for dry scalp case 18,Vata supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+59,Dry Scalp,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for dry scalp case 19,Vata supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+60,Dry Scalp,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for dry scalp case 20,Vata supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+61,Oily Scalp,Kapha,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for oily scalp case 1,Kapha supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+62,Oily Scalp,Kapha,"Amla, Fenugreek",Use Amla based oil therapy designed for oily scalp case 2,Kapha supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+63,Oily Scalp,Kapha,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for oily scalp case 3,Kapha supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+64,Oily Scalp,Kapha,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for oily scalp case 4,Kapha supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+65,Oily Scalp,Kapha,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for oily scalp case 5,Kapha supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+66,Oily Scalp,Kapha,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for oily scalp case 6,Kapha supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+67,Oily Scalp,Kapha,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for oily scalp case 7,Kapha supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+68,Oily Scalp,Kapha,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for oily scalp case 8,Kapha supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+69,Oily Scalp,Kapha,"Tulsi, Amla",Use Tulsi based oil therapy designed for oily scalp case 9,Kapha supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+70,Oily Scalp,Kapha,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for oily scalp case 10,Kapha supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+71,Oily Scalp,Kapha,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for oily scalp case 11,Kapha supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+72,Oily Scalp,Kapha,"Amla, Fenugreek",Use Amla based oil therapy designed for oily scalp case 12,Kapha supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+73,Oily Scalp,Kapha,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for oily scalp case 13,Kapha supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+74,Oily Scalp,Kapha,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for oily scalp case 14,Kapha supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+75,Oily Scalp,Kapha,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for oily scalp case 15,Kapha supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+76,Oily Scalp,Kapha,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for oily scalp case 16,Kapha supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+77,Oily Scalp,Kapha,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for oily scalp case 17,Kapha supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+78,Oily Scalp,Kapha,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for oily scalp case 18,Kapha supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+79,Oily Scalp,Kapha,"Tulsi, Amla",Use Tulsi based oil therapy designed for oily scalp case 19,Kapha supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+80,Oily Scalp,Kapha,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for oily scalp case 20,Kapha supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+81,Premature Greying,Pitta,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for premature greying case 1,Pitta supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+82,Premature Greying,Pitta,"Amla, Fenugreek",Use Amla based oil therapy designed for premature greying case 2,Pitta supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+83,Premature Greying,Pitta,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for premature greying case 3,Pitta supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+84,Premature Greying,Pitta,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for premature greying case 4,Pitta supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+85,Premature Greying,Pitta,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for premature greying case 5,Pitta supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+86,Premature Greying,Pitta,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for premature greying case 6,Pitta supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+87,Premature Greying,Pitta,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for premature greying case 7,Pitta supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+88,Premature Greying,Pitta,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for premature greying case 8,Pitta supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+89,Premature Greying,Pitta,"Tulsi, Amla",Use Tulsi based oil therapy designed for premature greying case 9,Pitta supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+90,Premature Greying,Pitta,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for premature greying case 10,Pitta supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+91,Premature Greying,Pitta,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for premature greying case 11,Pitta supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+92,Premature Greying,Pitta,"Amla, Fenugreek",Use Amla based oil therapy designed for premature greying case 12,Pitta supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+93,Premature Greying,Pitta,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for premature greying case 13,Pitta supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+94,Premature Greying,Pitta,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for premature greying case 14,Pitta supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+95,Premature Greying,Pitta,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for premature greying case 15,Pitta supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+96,Premature Greying,Pitta,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for premature greying case 16,Pitta supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+97,Premature Greying,Pitta,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for premature greying case 17,Pitta supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+98,Premature Greying,Pitta,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for premature greying case 18,Pitta supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+99,Premature Greying,Pitta,"Tulsi, Amla",Use Tulsi based oil therapy designed for premature greying case 19,Pitta supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+100,Premature Greying,Pitta,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for premature greying case 20,Pitta supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+101,Hair Thinning,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for hair thinning case 1,Vata supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+102,Hair Thinning,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for hair thinning case 2,Vata supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+103,Hair Thinning,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for hair thinning case 3,Vata supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+104,Hair Thinning,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for hair thinning case 4,Vata supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+105,Hair Thinning,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for hair thinning case 5,Vata supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+106,Hair Thinning,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for hair thinning case 6,Vata supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+107,Hair Thinning,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for hair thinning case 7,Vata supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+108,Hair Thinning,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for hair thinning case 8,Vata supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+109,Hair Thinning,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for hair thinning case 9,Vata supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+110,Hair Thinning,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for hair thinning case 10,Vata supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+111,Hair Thinning,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for hair thinning case 11,Vata supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+112,Hair Thinning,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for hair thinning case 12,Vata supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+113,Hair Thinning,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for hair thinning case 13,Vata supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+114,Hair Thinning,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for hair thinning case 14,Vata supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+115,Hair Thinning,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for hair thinning case 15,Vata supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+116,Hair Thinning,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for hair thinning case 16,Vata supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+117,Hair Thinning,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for hair thinning case 17,Vata supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+118,Hair Thinning,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for hair thinning case 18,Vata supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+119,Hair Thinning,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for hair thinning case 19,Vata supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+120,Hair Thinning,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for hair thinning case 20,Vata supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+121,Frizzy Hair,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for frizzy hair case 1,Vata supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+122,Frizzy Hair,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for frizzy hair case 2,Vata supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+123,Frizzy Hair,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for frizzy hair case 3,Vata supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+124,Frizzy Hair,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for frizzy hair case 4,Vata supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+125,Frizzy Hair,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for frizzy hair case 5,Vata supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+126,Frizzy Hair,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for frizzy hair case 6,Vata supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+127,Frizzy Hair,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for frizzy hair case 7,Vata supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+128,Frizzy Hair,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for frizzy hair case 8,Vata supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+129,Frizzy Hair,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for frizzy hair case 9,Vata supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+130,Frizzy Hair,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for frizzy hair case 10,Vata supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+131,Frizzy Hair,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for frizzy hair case 11,Vata supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+132,Frizzy Hair,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for frizzy hair case 12,Vata supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+133,Frizzy Hair,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for frizzy hair case 13,Vata supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+134,Frizzy Hair,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for frizzy hair case 14,Vata supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+135,Frizzy Hair,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for frizzy hair case 15,Vata supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+136,Frizzy Hair,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for frizzy hair case 16,Vata supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+137,Frizzy Hair,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for frizzy hair case 17,Vata supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+138,Frizzy Hair,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for frizzy hair case 18,Vata supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+139,Frizzy Hair,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for frizzy hair case 19,Vata supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+140,Frizzy Hair,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for frizzy hair case 20,Vata supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+141,Split Ends,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for split ends case 1,Vata supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+142,Split Ends,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for split ends case 2,Vata supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+143,Split Ends,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for split ends case 3,Vata supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+144,Split Ends,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for split ends case 4,Vata supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+145,Split Ends,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for split ends case 5,Vata supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+146,Split Ends,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for split ends case 6,Vata supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+147,Split Ends,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for split ends case 7,Vata supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+148,Split Ends,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for split ends case 8,Vata supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+149,Split Ends,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for split ends case 9,Vata supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+150,Split Ends,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for split ends case 10,Vata supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+151,Split Ends,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for split ends case 11,Vata supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+152,Split Ends,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for split ends case 12,Vata supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+153,Split Ends,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for split ends case 13,Vata supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+154,Split Ends,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for split ends case 14,Vata supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+155,Split Ends,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for split ends case 15,Vata supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+156,Split Ends,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for split ends case 16,Vata supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+157,Split Ends,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for split ends case 17,Vata supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+158,Split Ends,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for split ends case 18,Vata supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+159,Split Ends,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for split ends case 19,Vata supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+160,Split Ends,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for split ends case 20,Vata supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+161,Itchy Scalp,Kapha,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for itchy scalp case 1,Kapha supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+162,Itchy Scalp,Kapha,"Amla, Fenugreek",Use Amla based oil therapy designed for itchy scalp case 2,Kapha supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+163,Itchy Scalp,Kapha,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for itchy scalp case 3,Kapha supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+164,Itchy Scalp,Kapha,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for itchy scalp case 4,Kapha supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+165,Itchy Scalp,Kapha,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for itchy scalp case 5,Kapha supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+166,Itchy Scalp,Kapha,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for itchy scalp case 6,Kapha supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+167,Itchy Scalp,Kapha,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for itchy scalp case 7,Kapha supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+168,Itchy Scalp,Kapha,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for itchy scalp case 8,Kapha supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+169,Itchy Scalp,Kapha,"Tulsi, Amla",Use Tulsi based oil therapy designed for itchy scalp case 9,Kapha supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+170,Itchy Scalp,Kapha,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for itchy scalp case 10,Kapha supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+171,Itchy Scalp,Kapha,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for itchy scalp case 11,Kapha supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+172,Itchy Scalp,Kapha,"Amla, Fenugreek",Use Amla based oil therapy designed for itchy scalp case 12,Kapha supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+173,Itchy Scalp,Kapha,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for itchy scalp case 13,Kapha supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+174,Itchy Scalp,Kapha,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for itchy scalp case 14,Kapha supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+175,Itchy Scalp,Kapha,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for itchy scalp case 15,Kapha supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+176,Itchy Scalp,Kapha,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for itchy scalp case 16,Kapha supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+177,Itchy Scalp,Kapha,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for itchy scalp case 17,Kapha supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+178,Itchy Scalp,Kapha,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for itchy scalp case 18,Kapha supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+179,Itchy Scalp,Kapha,"Tulsi, Amla",Use Tulsi based oil therapy designed for itchy scalp case 19,Kapha supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+180,Itchy Scalp,Kapha,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for itchy scalp case 20,Kapha supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20
+181,Weak Roots,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for weak roots case 1,Vata supportive nutrition plan variation 1,Scalp and hair care maintenance strategy 1
+182,Weak Roots,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for weak roots case 2,Vata supportive nutrition plan variation 2,Scalp and hair care maintenance strategy 2
+183,Weak Roots,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for weak roots case 3,Vata supportive nutrition plan variation 3,Scalp and hair care maintenance strategy 3
+184,Weak Roots,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for weak roots case 4,Vata supportive nutrition plan variation 4,Scalp and hair care maintenance strategy 4
+185,Weak Roots,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for weak roots case 5,Vata supportive nutrition plan variation 5,Scalp and hair care maintenance strategy 5
+186,Weak Roots,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for weak roots case 6,Vata supportive nutrition plan variation 6,Scalp and hair care maintenance strategy 6
+187,Weak Roots,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for weak roots case 7,Vata supportive nutrition plan variation 7,Scalp and hair care maintenance strategy 7
+188,Weak Roots,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for weak roots case 8,Vata supportive nutrition plan variation 8,Scalp and hair care maintenance strategy 8
+189,Weak Roots,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for weak roots case 9,Vata supportive nutrition plan variation 9,Scalp and hair care maintenance strategy 9
+190,Weak Roots,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for weak roots case 10,Vata supportive nutrition plan variation 10,Scalp and hair care maintenance strategy 10
+191,Weak Roots,Vata,"Bhringraj, Hibiscus",Use Bhringraj based oil therapy designed for weak roots case 11,Vata supportive nutrition plan variation 11,Scalp and hair care maintenance strategy 11
+192,Weak Roots,Vata,"Amla, Fenugreek",Use Amla based oil therapy designed for weak roots case 12,Vata supportive nutrition plan variation 12,Scalp and hair care maintenance strategy 12
+193,Weak Roots,Vata,"Brahmi, Coconut Oil",Use Brahmi based oil therapy designed for weak roots case 13,Vata supportive nutrition plan variation 13,Scalp and hair care maintenance strategy 13
+194,Weak Roots,Vata,"Hibiscus, Sesame Oil",Use Hibiscus based oil therapy designed for weak roots case 14,Vata supportive nutrition plan variation 14,Scalp and hair care maintenance strategy 14
+195,Weak Roots,Vata,"Fenugreek, Castor Oil",Use Fenugreek based oil therapy designed for weak roots case 15,Vata supportive nutrition plan variation 15,Scalp and hair care maintenance strategy 15
+196,Weak Roots,Vata,"Coconut Oil, Tulsi",Use Coconut Oil based oil therapy designed for weak roots case 16,Vata supportive nutrition plan variation 16,Scalp and hair care maintenance strategy 16
+197,Weak Roots,Vata,"Sesame Oil, Guduchi",Use Sesame Oil based oil therapy designed for weak roots case 17,Vata supportive nutrition plan variation 17,Scalp and hair care maintenance strategy 17
+198,Weak Roots,Vata,"Castor Oil, Bhringraj",Use Castor Oil based oil therapy designed for weak roots case 18,Vata supportive nutrition plan variation 18,Scalp and hair care maintenance strategy 18
+199,Weak Roots,Vata,"Tulsi, Amla",Use Tulsi based oil therapy designed for weak roots case 19,Vata supportive nutrition plan variation 19,Scalp and hair care maintenance strategy 19
+200,Weak Roots,Vata,"Guduchi, Brahmi",Use Guduchi based oil therapy designed for weak roots case 20,Vata supportive nutrition plan variation 20,Scalp and hair care maintenance strategy 20

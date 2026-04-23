@@ -28,9 +28,10 @@ async def nearby_shops(
     try:
         return await find_nearby_shops(request)
     except RuntimeError as e:
+        # 503 Service Unavailable — indicates external Overpass servers are busy
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=str(e)
+            detail=f"External service busy: {str(e)}"
         )
     except Exception as e:
         raise HTTPException(

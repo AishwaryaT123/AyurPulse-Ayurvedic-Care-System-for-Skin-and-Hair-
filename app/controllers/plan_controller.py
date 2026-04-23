@@ -228,6 +228,20 @@ async def get_all_plans_for_doctor(specialization: Optional[str] = None):
     async for doc in cursor:
         doc["id"] = str(doc["_id"])
         del doc["_id"]
+        
+        # --- Join Patient Details ---
+        try:
+            user_doc = await db["users"].find_one({"_id": ObjectId(doc.get("user_id"))})
+            if user_doc:
+                doc["patient_name"] = user_doc.get("full_name", "Anonymous")
+                doc["patient_email"] = user_doc.get("email", "N/A")
+            else:
+                doc["patient_name"] = "Unknown Patient"
+                doc["patient_email"] = "N/A"
+        except:
+            doc["patient_name"] = "Unknown Patient"
+            doc["patient_email"] = "N/A"
+
         # Format timestamps
         if isinstance(doc.get("created_at"), datetime):
             doc["created_at"] = doc["created_at"].isoformat()
@@ -261,6 +275,20 @@ async def get_reviewed_plans_for_doctor(specialization: Optional[str] = None):
     async for doc in cursor:
         doc["id"] = str(doc["_id"])
         del doc["_id"]
+        
+        # --- Join Patient Details ---
+        try:
+            user_doc = await db["users"].find_one({"_id": ObjectId(doc.get("user_id"))})
+            if user_doc:
+                doc["patient_name"] = user_doc.get("full_name", "Anonymous")
+                doc["patient_email"] = user_doc.get("email", "N/A")
+            else:
+                doc["patient_name"] = "Unknown Patient"
+                doc["patient_email"] = "N/A"
+        except:
+            doc["patient_name"] = "Unknown Patient"
+            doc["patient_email"] = "N/A"
+
         # Format timestamps
         if isinstance(doc.get("created_at"), datetime):
             doc["created_at"] = doc["created_at"].isoformat()
@@ -328,6 +356,15 @@ async def review_plan_by_doctor(plan_id: str, request: PlanReviewRequest, doctor
     if isinstance(updated_doc.get("reviewed_at"), datetime):
         updated_doc["reviewed_at"] = updated_doc["reviewed_at"].isoformat()
 
+    # --- Join Patient Details ---
+    try:
+        user_doc = await db["users"].find_one({"_id": ObjectId(updated_doc.get("user_id"))})
+        if user_doc:
+            updated_doc["patient_name"] = user_doc.get("full_name", "Anonymous")
+            updated_doc["patient_email"] = user_doc.get("email", "N/A")
+    except:
+        pass
+
     return updated_doc
 
 async def get_plan_by_id(plan_id: str):
@@ -347,9 +384,24 @@ async def get_plan_by_id(plan_id: str):
         
     plan["id"] = str(plan["_id"])
     del plan["_id"]
+    
+    # Format timestamps
     if isinstance(plan.get("created_at"), datetime):
         plan["created_at"] = plan["created_at"].isoformat()
     if isinstance(plan.get("reviewed_at"), datetime):
         plan["reviewed_at"] = plan["reviewed_at"].isoformat()
+
+    # --- Join Patient Details ---
+    try:
+        user_doc = await db["users"].find_one({"_id": ObjectId(plan.get("user_id"))})
+        if user_doc:
+            plan["patient_name"] = user_doc.get("full_name", "Anonymous")
+            plan["patient_email"] = user_doc.get("email", "N/A")
+        else:
+            plan["patient_name"] = "Unknown Patient"
+            plan["patient_email"] = "N/A"
+    except:
+        plan["patient_name"] = "Unknown Patient"
+        plan["patient_email"] = "N/A"
         
     return plan

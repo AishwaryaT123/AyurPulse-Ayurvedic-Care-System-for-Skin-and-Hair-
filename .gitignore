@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyc
 
 # C extensions
 *.so
@@ -51,6 +52,7 @@ coverage.xml
 
 # Jupyter Notebook
 .ipynb_checkpoints
+.ipynb_checkpoints/
 
 # PyCharm / VSCode
 .idea/
@@ -62,9 +64,13 @@ coverage.xml
 *.log
 *.sqlite3
 *.db
+database.db
 
 # FastAPI / Uploads
 uploads/
 
 # Environment variables
 .env
+
+# ML Models
+models/*.h5

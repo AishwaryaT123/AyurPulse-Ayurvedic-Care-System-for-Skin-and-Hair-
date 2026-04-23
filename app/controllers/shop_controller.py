@@ -6,6 +6,7 @@ Uses iterative radius expansion to find at least 3 shops.
 """
 
 import math
+import logging
 import urllib.request
 import urllib.parse
 import json as json_lib
@@ -68,15 +69,20 @@ def _call_overpass(query: str) -> dict:
                 url,
                 data    = encoded,
                 method  = "POST",
-                headers = {"Content-Type": "application/x-www-form-urlencoded"},
+                headers = {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "User-Agent": "AyurPulse/1.0 (Ayurvedic Shop Finder; contact: support@ayurpulse.ai)"
+                },
             )
             with urllib.request.urlopen(req, timeout=READ_TIMEOUT) as r:
                 return json_lib.loads(r.read())
-        except Exception:
+        except Exception as e:
+            print(f"[ShopController] Overpass server {url} failed: {str(e)}")
             continue
 
     raise RuntimeError(
         "Shop search is taking too long or servers are busy. "
+        "This might be due to heavy traffic on OpenStreetMap servers. "
         "Please try again in a moment."
     )
 

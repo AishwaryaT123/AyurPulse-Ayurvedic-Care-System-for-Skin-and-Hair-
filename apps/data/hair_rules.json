@@ -1,0 +1,54 @@
+{
+  "hair_type": {
+    "oily_thin": {
+      "note": "Avoid heavy coconut oil, use aloe vera or light oils.",
+      "swaps": {
+        "coconut oil": "aloe vera gel",
+        "sesame oil": "jojoba oil"
+      }
+    },
+    "dry_frizzy": {
+      "note": "Requires deep conditioning.",
+      "swaps": {
+        "reetha": "mild moisturizing shampoo",
+        "lemon juice": "yogurt"
+      }
+    },
+    "thick_greasy": {
+      "note": "Use clarifying agents.",
+      "swaps": {
+        "amla oil": "neem oil"
+      }
+    }
+  },
+  "scalp_issue": {
+    "flaky_white": {
+      "note": "Dry dandruff indicated. Add hydration.",
+      "tip": "Massage scalp gently with warm oil to loosen flakes before washing."
+    },
+    "yellow_crust": {
+      "note": "Seborrheic dermatitis tendency. Keep clean.",
+      "swaps": {
+        "coconut oil": "tea tree infused oil"
+      }
+    },
+    "normal_scalp": {
+      "note": ""
+    }
+  },
+  "age": {
+    "10-20": { "note": "Use very mild formulations." },
+    "21-30": { "note": "Start scaling scalp massages for stress relief." },
+    "31-50": { "note": "Incorporate gray-delaying herbs if needed." },
+    "50+": { "note": "Use gentle, restorative treatments." }
+  },
+  "season": {
+    "summer": { "tip": "Use cooling essential oils like peppermint or sandalwood." },
+    "winter": { "tip": "Warm your oil before application to balance cold weather." },
+    "monsoon": { "tip": "Ensure scalp is completely dry after washing to prevent fungal issues." }
+  },
+  "lifestyle": {
+    "high_stress": "Stress increases hair shedding. Practice Brahmari pranayama.",
+    "active": "Wash scalp more frequently after sweating."
+  }
+}

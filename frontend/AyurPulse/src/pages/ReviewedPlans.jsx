@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../api/axiosConfig';
 import PlanTable from '../components/PlanTable';
 
@@ -6,6 +7,7 @@ export default function ReviewedPlans() {
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchReviewedPlans = async () => {
@@ -41,6 +43,15 @@ export default function ReviewedPlans() {
         loading={loading} 
         emptyMessage="You haven't reviewed any plans yet." 
       />
+
+      <div className="mt-8 flex justify-center">
+        <button 
+          onClick={() => navigate('/doctor-dashboard')}
+          className="text-gray-500 hover:text-emerald-700 bg-white border border-gray-200 hover:border-emerald-300 hover:bg-emerald-50 px-8 py-3 rounded-xl font-bold transition flex items-center gap-2 shadow-sm"
+        >
+          ← Back to Dashboard
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "version": "1.0",
+    "description": "Ayurvedic 7-day hair treatment plans",
+    "conditions": ["hairfall", "dandruff", "healthy"]
+  },
+  "plans": {
+    "hairfall": {
+      "pitta_dominant": {
+        "plan_id": "HAIRFALL_PITTA",
+        "title": "7-Day Pitta-Hairfall Plan",
+        "overview": "Cooling plan for heat-driven hair thinning.",
+        "dosha_focus": "pitta",
+        "days": [
+          {
+            "day": 1,
+            "theme": "Scalp Cooling",
+            "morning": {
+              "time": "6:00 AM",
+              "routine": ["Apply amla oil to scalp"],
+              "ingredients": ["amla oil"],
+              "procedure": ["1. Massage amla oil gently into scalp for 5 mins."]
+            },
+            "diet": {
+              "breakfast": "Cooling oats",
+              "lunch": "Khichdi",
+              "dinner": "Light soup",
+              "drinks": ["Amla juice"],
+              "avoid": ["Chili", "Coffee"]
+            },
+            "evening": {
+              "time": "7:00 PM",
+              "routine": ["Wash hair with reetha"],
+              "ingredients": ["reetha"],
+              "procedure": ["1. Boil reetha and use as natural shampoo."]
+            },
+            "yoga": "Sheetali Pranayama",
+            "tip": "Avoid hot water showers on your head."
+          }
+        ],
+        "weekly_summary": {
+          "key_ingredients": ["amla oil", "reetha"],
+          "key_diet_changes": ["reduce heat causing foods"],
+          "expected_results": "Reduced hair shed in shower.",
+          "continue_after_7_days": "Continue weekly amla oiling."
+        }
+      },
+      "vata_dominant": {
+        "plan_id": "HAIRFALL_VATA",
+        "title": "7-Day Vata-Hairfall Plan",
+        "overview": "Nourishing and grounding for dry, brittle hair.",
+        "dosha_focus": "vata",
+        "days": [
+          {
+            "day": 1,
+            "theme": "Deep Hydration",
+            "morning": {
+              "time": "6:30 AM",
+              "routine": ["Apply warm sesame oil"],
+              "ingredients": ["sesame oil"],
+              "procedure": ["1. Warm oil slightly.", "2. Massage for 10 minutes."]
+            },
+            "diet": {
+              "breakfast": "Warm porridge with nuts",
+              "lunch": "Rice and moong dal",
+              "dinner": "Stewed root vegetables",
+              "drinks": ["Warm ginger water"],
+              "avoid": ["Dry crackers", "Cold drinks"]
+            },
+            "evening": {
+              "time": "8:00 PM",
+              "routine": ["Gentle head massage"],
+              "ingredients": ["bhringraj oil"],
+              "procedure": ["1. Massage a few drops of oil on the crown."]
+            },
+            "yoga": "Balasana",
+            "tip": "Protect your head from cold wind."
+          }
+        ],
+        "weekly_summary": {
+          "key_ingredients": ["sesame oil", "bhringraj oil"],
+          "expected_results": "Stronger roots and less breakage."
+        }
+      },
+      "kapha_dominant": {
+        "plan_id": "HAIRFALL_KAPHA",
+        "title": "7-Day Kapha-Hairfall Plan",
+        "overview": "Stimulating plan for thick, oily scalp with shedding.",
+        "dosha_focus": "kapha",
+        "days": [
+          {
+            "day": 1,
+            "theme": "Scalp Detox",
+            "morning": {
+              "time": "6:00 AM",
+              "routine": ["Dry scalp massage with herbal powder"],
+              "ingredients": ["triphala powder"],
+              "procedure": ["1. Gently rub powder into scalp to stimulate roots."]
+            },
+            "diet": {
+              "breakfast": "Spiced apple stew",
+              "lunch": "Quinoa with bitter greens",
+              "dinner": "Light lentil soup",
+              "drinks": ["Ginger honey tea"],
+              "avoid": ["Heavy dairy", "Sweets"]
+            },
+            "evening": {
+              "time": "6:00 PM",
+              "routine": ["Wash hair with warm water"],
+              "ingredients": ["shikakai"],
+              "procedure": ["1. Mix shikakai with water and cleanse."]
+            },
+            "yoga": "Kapalabhati",
+            "tip": "Engage in vigorous exercise."
+          }
+        ],
+        "weekly_summary": {
+          "key_ingredients": ["triphala", "shikakai"],
+          "expected_results": "Lighter scalp and less hair fall."
+        }
+      }
+    },
+    "dandruff": {
+      "vata_dominant": {
+         "plan_id": "DANDRUFF_VATA",
+         "title": "7-Day Dry Dandruff Plan",
+         "overview": "Moisturizing care for dry, flaky scalp.",
+         "dosha_focus": "vata",
+         "days": [
+           {
+             "day": 1,
+             "theme": "Scalp Moisturization",
+             "morning": {
+               "time": "7:00 AM",
+               "routine": ["Apply warm castor and coconut oil mix"],
+               "ingredients": ["castor oil", "coconut oil"],
+               "procedure": ["1. Mix equal parts, warm, and apply to scalp."]
+             },
+             "diet": {
+                "breakfast": "Oatmeal with ghee",
+                "lunch": "Lentils and rice",
+                "dinner": "Warm vegetable soup",
+                "avoid": ["Dry foods"]
+             },
+             "evening": {
+               "time": "8:00 PM",
+               "routine": ["Wash with mild herbal shampoo"],
+               "ingredients": ["mild herbal shampoo"],
+               "procedure": ["1. Lather gently and rinse."]
+             },
+             "yoga": "Vajrasana",
+             "tip": "Avoid excessive washing."
+           }
+         ],
+         "weekly_summary": {
+           "expected_results": "Reduced flakiness and itching."
+         }
+      },
+      "pitta_dominant": {
+         "plan_id": "DANDRUFF_PITTA",
+         "title": "7-Day Inflamed Dandruff Plan",
+         "overview": "Soothing care for red, itchy, sensitive scalp.",
+         "dosha_focus": "pitta",
+         "days": [
+           {
+             "day": 1,
+             "theme": "Scalp Cooling",
+             "morning": {
+               "time": "6:30 AM",
+               "routine": ["Apply aloe vera gel"],
+               "ingredients": ["aloe vera gel"],
+               "procedure": ["1. Massage fresh gel into scalp, leave for 30 mins."]
+             },
+             "diet": {
+                "breakfast": "Sweet fruit bowl",
+                "lunch": "Basmati rice and veggies",
+                "dinner": "Cooling cucumber salad",
+                "avoid": ["Spicy food", "Fermented foods"]
+             },
+             "evening": {
+               "time": "7:00 PM",
+               "routine": ["Rinse with cool water"],
+               "ingredients": [],
+               "procedure": ["1. Wash out gel with water only."]
+             },
+             "yoga": "Sheetali",
+             "tip": "Keep out of direct, intense sunlight."
+           }
+         ],
+         "weekly_summary": {
+           "expected_results": "Reduced redness and irritation."
+         }
+      },
+      "kapha_dominant": {
+         "plan_id": "DANDRUFF_KAPHA",
+         "title": "7-Day Oily Dandruff Plan",
+         "overview": "Cleansing care for greasy, sticky dandruff.",
+         "dosha_focus": "kapha",
+         "days": [
+           {
+             "day": 1,
+             "theme": "Deep Cleansing",
+             "morning": {
+               "time": "6:00 AM",
+               "routine": ["Apply neem and lemon juice mask"],
+               "ingredients": ["neem paste", "lemon juice"],
+               "procedure": ["1. Mix paste with a few drops of lemon, apply to scalp."]
+             },
+             "diet": {
+                "breakfast": "Warm spiced tea and toast",
+                "lunch": "Steamed greens and beans",
+                "dinner": "Light broth",
+                "avoid": ["Fried food", "Dairy"]
+             },
+             "evening": {
+               "time": "6:00 PM",
+               "routine": ["Wash thoroughly"],
+               "ingredients": ["reetha"],
+               "procedure": ["1. Use reetha water to cleanse scalp well."]
+             },
+             "yoga": "Surya Namaskar",
+             "tip": "Wash scalp regularly after sweating."
+           }
+         ],
+         "weekly_summary": {
+           "expected_results": "Clear, oil-free scalp."
+         }
+      }
+    },
+    "healthy": {
+      "vata_dominant": {
+         "plan_id": "HEALTHY_GENERIC",
+         "title": "7-Day Healthy Maintenance Plan",
+         "overview": "Routine care to maintain healthy hair and scalp.",
+         "dosha_focus": "vata",
+         "days": [
+           {
+             "day": 1,
+             "theme": "Maintenance",
+             "morning": {
+               "time": "7:00 AM",
+               "routine": ["Light oiling"],
+               "ingredients": ["coconut oil"],
+               "procedure": ["1. Apply a few drops to hair ends."]
+             },
+             "diet": {
+                "breakfast": "Balanced meal",
+                "lunch": "Nutritious plate",
+                "dinner": "Light supper",
+                "avoid": ["Excessive junk food"]
+             },
+             "evening": {
+               "time": "7:00 PM",
+               "routine": ["Detangle hair gently"],
+               "ingredients": [],
+               "procedure": ["1. Brush hair from ends to roots."]
+             },
+             "yoga": "Pranayama",
+             "tip": "Stay hydrated."
+           }
+         ],
+         "weekly_summary": {
+           "expected_results": "Continued healthy hair growth."
+         }
+      },
+      "pitta_dominant": {
+         "plan_id": "HEALTHY_GENERIC",
+         "title": "7-Day Healthy Maintenance Plan",
+         "overview": "Routine care to maintain healthy hair and scalp.",
+         "dosha_focus": "pitta",
+         "days": [
+           {
+             "day": 1,
+             "theme": "Maintenance",
+             "morning": {
+               "time": "7:00 AM",
+               "routine": ["Light oiling"],
+               "ingredients": ["coconut oil"],
+               "procedure": ["1. Apply a few drops to hair ends."]
+             },
+             "diet": {
+                "breakfast": "Balanced meal",
+                "lunch": "Nutritious plate",
+                "dinner": "Light supper",
+                "avoid": ["Excessive junk food"]
+             },
+             "evening": {
+               "time": "7:00 PM",
+               "routine": ["Detangle hair gently"],
+               "ingredients": [],
+               "procedure": ["1. Brush hair from ends to roots."]
+             },
+             "yoga": "Pranayama",
+             "tip": "Stay hydrated."
+           }
+         ],
+         "weekly_summary": {
+           "expected_results": "Continued healthy hair growth."
+         }
+      },
+      "kapha_dominant": {
+         "plan_id": "HEALTHY_GENERIC",
+         "title": "7-Day Healthy Maintenance Plan",
+         "overview": "Routine care to maintain healthy hair and scalp.",
+         "dosha_focus": "kapha",
+         "days": [
+           {
+             "day": 1,
+             "theme": "Maintenance",
+             "morning": {
+               "time": "7:00 AM",
+               "routine": ["Light oiling"],
+               "ingredients": ["coconut oil"],
+               "procedure": ["1. Apply a few drops to hair ends."]
+             },
+             "diet": {
+                "breakfast": "Balanced meal",
+                "lunch": "Nutritious plate",
+                "dinner": "Light supper",
+                "avoid": ["Excessive junk food"]
+             },
+             "evening": {
+               "time": "7:00 PM",
+               "routine": ["Detangle hair gently"],
+               "ingredients": [],
+               "procedure": ["1. Brush hair from ends to roots."]
+             },
+             "yoga": "Pranayama",
+             "tip": "Stay hydrated."
+           }
+         ],
+         "weekly_summary": {
+           "expected_results": "Continued healthy hair growth."
+         }
+      }
+    }
+  }
+}

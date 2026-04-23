@@ -10,12 +10,17 @@ from app.routes.auth_routes import router as auth_router
 from app.routes.shop_routes import router as shop_router
 from app.routes.plan_routes import router as plan_router
 from app.routes.doctor_routes import router as doctor_router
+from apps.routes.hair_routes import router as hair_router
+from apps.routes.chatbot_routes import router as chatbot_router
+from apps.routes.treatment_routes import router as treatment_router
 from app.middleware.error_handler import (
     http_exception_handler,
     validation_exception_handler,
     global_exception_handler,
 )
 from app.db.mongodb import connect_db, disconnect_db
+from apps.db.database import create_db_and_tables
+from apps.utils.scheduler import start_scheduler
 
 
 def create_app() -> FastAPI:
@@ -88,6 +93,9 @@ def create_app() -> FastAPI:
     app.include_router(shop_router)
     app.include_router(plan_router)
     app.include_router(doctor_router)
+    app.include_router(hair_router)
+    app.include_router(chatbot_router)
+    app.include_router(treatment_router)
 
     @app.get("/", tags=["Root"])
     async def root():
@@ -114,6 +122,10 @@ def create_app() -> FastAPI:
     @app.on_event("startup")
     async def startup():
         await connect_db()
+        # Initialize extension databases and scheduler
+        create_db_and_tables()
+        create_db_and_tables()
+        start_scheduler()
         print(f"[AyurPulse] Server running → http://127.0.0.1:8000/docs")
 
     @app.on_event("shutdown")

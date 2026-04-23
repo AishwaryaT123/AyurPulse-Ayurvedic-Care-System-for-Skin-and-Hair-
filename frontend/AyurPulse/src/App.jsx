@@ -17,6 +17,9 @@ import ReviewedPlans from './pages/ReviewedPlans';
 import DoctorPlanEditor from './pages/DoctorPlanEditor';
 import PatientRecords from './pages/PatientRecords';
 import PatientPlanView from './pages/PatientPlanView';
+import Chatbot from './pages/Chatbot';
+import UncheckedHairPlans from './pages/UncheckedHairPlans';
+import ReviewedHairPlans from './pages/ReviewedHairPlans';
 
 
 
@@ -37,6 +40,7 @@ const App = () => {
               <Route path='/patient-dashboard' element={<PatientDashboard />} />
               <Route path='/analysis' element={<AiAnalysis />} />
               <Route path='/shops' element={<NearbyShops />} />
+              <Route path='/chat' element={<Chatbot />} />
               <Route path='/patient/plan/:plan_id' element={<PatientPlanView />} />
             </Route>
 
@@ -45,6 +49,8 @@ const App = () => {
               <Route path='/doctor-dashboard' element={<DoctorDashboard />} />
               <Route path='/doctor-dashboard/unchecked-plans' element={<UncheckedPlans />} />
               <Route path='/doctor-dashboard/reviewed-plans' element={<ReviewedPlans />} />
+              <Route path='/doctor-dashboard/hair/unchecked-plans' element={<UncheckedHairPlans />} />
+              <Route path='/doctor-dashboard/hair/reviewed-plans' element={<ReviewedHairPlans />} />
               <Route path='/records' element={<PatientRecords />} />
               <Route path='/doctor/plan/:plan_id' element={<DoctorPlanEditor />} />
             </Route>

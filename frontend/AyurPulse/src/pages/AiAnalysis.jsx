@@ -14,6 +14,7 @@ export default function AiAnalysis() {
   const [quizAnswers, setQuizAnswers] = useState({});
   const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
   const [generatedPlan, setGeneratedPlan] = useState(null);
+  const [hairProfile, setHairProfile] = useState({ age: '21-30', gender: 'Female', scalpType: 'Normal' });
 
   const fileInputRef = useRef(null);
 
@@ -71,26 +72,13 @@ export default function AiAnalysis() {
     setIsAnalyzing(true);
     setResult(null);
 
-    // If Hair Analysis, keep simulation for now (as per plan)
-    if (activeTab === 'hair') {
-      setTimeout(() => {
-        setIsAnalyzing(false);
-        setResult({
-          confidence: 89.7,
-          detected: ['Scalp Dryness', 'Hair Thinning Patterns'],
-          recommendation: 'Apply a soothing aloe-based scalp serum and switch to a sulfate-free shampoo to preserve scalp oils.'
-        });
-        setStep('RESULTS');
-      }, 2000);
-      return;
-    }
-
-    // Real API Call for Skin Analysis
+    // Real API Call
     try {
       const formData = new FormData();
       formData.append('file', imageFile);
 
-      const response = await api.post('/predict', formData, {
+      const endpoint = activeTab === 'skin' ? '/predict' : '/hair/predict';
+      const response = await api.post(endpoint, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -98,20 +86,29 @@ export default function AiAnalysis() {
 
       const data = response.data;
 
-      // Find the highest confidence for the main display
-      const maxConfidence = data.all_probabilities.length > 0
-        ? Math.max(...data.all_probabilities.map(p => p.confidence))
-        : 0;
+      if (activeTab === 'skin') {
+        const maxConfidence = data.all_probabilities.length > 0
+          ? Math.max(...data.all_probabilities.map(p => p.confidence))
+          : 0;
 
-      setResult({
-        prediction_id: data.prediction_id,
-        confidence: maxConfidence,
-        detected: data.detected_conditions.length > 0 ? data.detected_conditions : ['None Detected'],
-        recommendation: data.message,
-        next_step: data.next_step,
-        all_probabilities: data.all_probabilities,
-        consult_doctor: data.consult_doctor
-      });
+        setResult({
+          prediction_id: data.prediction_id,
+          confidence: maxConfidence,
+          detected: data.detected_conditions.length > 0 ? data.detected_conditions : ['None Detected'],
+          recommendation: data.message,
+          next_step: data.next_step,
+          all_probabilities: data.all_probabilities,
+          consult_doctor: data.consult_doctor
+        });
+      } else {
+        setResult({
+          prediction_id: data.prediction_id,
+          confidence: data.confidence,
+          detected: [data.condition],
+          recommendation: data.message,
+          severity: data.severity_level
+        });
+      }
       setStep('RESULTS');
     } catch (error) {
       console.error("Analysis failed:", error);
@@ -157,24 +154,34 @@ export default function AiAnalysis() {
   const handleGeneratePlan = async () => {
     setIsGeneratingPlan(true);
     try {
-      const payload = {
-        prediction_id: result.prediction_id,
-        dosha_answers: {
-          body_frame: quizAnswers.body_frame,
-          hunger: quizAnswers.hunger,
-          sleep: quizAnswers.sleep,
-          feeling: quizAnswers.feeling,
-          digestion: quizAnswers.digestion,
-          mood: quizAnswers.mood
-        },
-        skin_type: quizAnswers.skin_type,
-        age_group: quizAnswers.age_group,
-        season: quizAnswers.season,
-        lifestyle: quizAnswers.lifestyle
-      };
-
-      const response = await api.post('/plan/generate', payload);
-      setGeneratedPlan(response.data);
+      let response;
+      if (activeTab === 'skin') {
+        const payload = {
+          prediction_id: result.prediction_id,
+          dosha_answers: {
+            body_frame: quizAnswers.body_frame,
+            hunger: quizAnswers.hunger,
+            sleep: quizAnswers.sleep,
+            feeling: quizAnswers.feeling,
+            digestion: quizAnswers.digestion,
+            mood: quizAnswers.mood
+          },
+          skin_type: quizAnswers.skin_type,
+          age_group: quizAnswers.age_group,
+          season: quizAnswers.season,
+          lifestyle: quizAnswers.lifestyle
+        };
+        response = await api.post('/plan/generate', payload);
+      } else {
+        const payload = {
+          prediction_id: result.prediction_id,
+          age: parseInt(hairProfile.age.split('-')[0]) || 25,
+          gender: hairProfile.gender,
+          scalp_type: hairProfile.scalpType
+        };
+        response = await api.post('/hair/generate', payload);
+      }
+      setGeneratedPlan(activeTab === 'skin' ? response.data : response.data.generated_plan);
       setStep('PLAN');
     } catch (error) {
       alert("Plan generation failed: " + (error.response?.data?.detail || "Server error"));
@@ -377,12 +384,19 @@ export default function AiAnalysis() {
                 >
                   Analyze Another Photo
                 </button>
-                {activeTab === 'skin' && (
+                {activeTab === 'skin' ? (
                   <button
                     onClick={startQuiz}
                     className="flex items-center justify-center px-8 py-3 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-500 shadow-lg shadow-emerald-200 transition-all"
                   >
                     Generate Ayurvedic Plan →
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setStep('QUIZ')}
+                    className="flex items-center justify-center px-8 py-3 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-500 shadow-lg shadow-emerald-200 transition-all"
+                  >
+                    Generate Scalp Care Plan →
                   </button>
                 )}
               </div>
@@ -391,7 +405,7 @@ export default function AiAnalysis() {
           )}
 
           {/* Quiz Block */}
-          {step === 'QUIZ' && (
+          {step === 'QUIZ' && activeTab === 'skin' && (
             <div className="p-8 bg-white rounded-[1.5rem]">
               <h3 className="text-2xl font-extrabold text-emerald-900 mb-6 border-b pb-4">
                 Personalized Assessment
@@ -466,6 +480,87 @@ export default function AiAnalysis() {
             </div>
           )}
 
+          {/* Hair Profile Form Block */}
+          {step === 'QUIZ' && activeTab === 'hair' && (
+            <div className="p-8 bg-white rounded-[1.5rem]">
+              <h3 className="text-2xl font-extrabold text-emerald-900 mb-6 border-b pb-4">
+                Hair Profile Details
+              </h3>
+              <p className="text-gray-600 mb-8 italic">
+                Please provide your details to customize your 7-day hair care plan.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {/* Age */}
+                <div className="space-y-4">
+                  <label className="block text-sm font-bold text-emerald-800 uppercase tracking-wider">Age Group</label>
+                  <select 
+                    value={hairProfile.age}
+                    onChange={(e) => setHairProfile({...hairProfile, age: e.target.value})}
+                    className="w-full p-4 rounded-xl border-2 border-emerald-50 bg-emerald-50/30 text-emerald-900 font-bold focus:border-emerald-500 outline-none transition-all"
+                  >
+                    <option value="10-20">10-20 Years</option>
+                    <option value="21-30">21-30 Years</option>
+                    <option value="31-40">31-40 Years</option>
+                    <option value="40+">40+ Years</option>
+                  </select>
+                </div>
+
+                {/* Gender */}
+                <div className="space-y-4">
+                  <label className="block text-sm font-bold text-emerald-800 uppercase tracking-wider">Gender</label>
+                  <select 
+                    value={hairProfile.gender}
+                    onChange={(e) => setHairProfile({...hairProfile, gender: e.target.value})}
+                    className="w-full p-4 rounded-xl border-2 border-emerald-50 bg-emerald-50/30 text-emerald-900 font-bold focus:border-emerald-500 outline-none transition-all"
+                  >
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                {/* Scalp Type */}
+                <div className="space-y-4">
+                  <label className="block text-sm font-bold text-emerald-800 uppercase tracking-wider">Scalp Type</label>
+                  <select 
+                    value={hairProfile.scalpType}
+                    onChange={(e) => setHairProfile({...hairProfile, scalpType: e.target.value})}
+                    className="w-full p-4 rounded-xl border-2 border-emerald-50 bg-emerald-50/30 text-emerald-900 font-bold focus:border-emerald-500 outline-none transition-all"
+                  >
+                    <option value="Dry (Vata)">Dry (Vata)</option>
+                    <option value="Oily (Pitta)">Oily (Pitta)</option>
+                    <option value="Thick/Greasy (Kapha)">Thick/Greasy (Kapha)</option>
+                    <option value="Normal">Normal</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="mt-12 flex justify-center gap-4">
+                <button
+                  onClick={() => setStep('RESULTS')}
+                  className="px-8 py-3 text-gray-500 font-bold hover:text-gray-700"
+                >
+                  Back to Results
+                </button>
+                <button
+                  onClick={handleGeneratePlan}
+                  disabled={isGeneratingPlan}
+                  className="px-10 py-3 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-500 shadow-lg disabled:opacity-50 flex items-center"
+                >
+                  {isGeneratingPlan ? (
+                    <>
+                      <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    'Generate My Hair Plan'
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Plan Block */}
           {step === 'PLAN' && generatedPlan && (
             <div className="p-4 sm:p-8 bg-white">
@@ -493,118 +588,140 @@ export default function AiAnalysis() {
               </div>
 
               <div className="space-y-12">
-                {generatedPlan.days.map((day) => (
-                  <div key={day.day} className="border-l-4 border-emerald-500 pl-6 py-2 relative">
-                    <div className="absolute -left-[9px] top-4 w-4 h-4 bg-emerald-500 rounded-full shadow-sm shadow-emerald-200"></div>
-                    <div className="mb-6">
-                      <h4 className="text-2xl font-bold text-gray-900 flex items-center">
-                        Day {day.day}: <span className="text-emerald-700 ml-2">{day.theme}</span>
-                      </h4>
-                    </div>
+                {generatedPlan.days.map((day) => {
+                  // Normalize data for both Skin (morning/evening) and Hair (morning_routine/night_routine)
+                  const morning = day.morning || day.morning_routine;
+                  const evening = day.evening || day.night_routine;
+                  const routineSteps = morning.routine || morning.steps || [];
+                  const eveningSteps = evening.routine || evening.steps || [];
+                  const lunch = day.diet.lunch || day.diet.lunch_dinner || "";
+                  const dinner = day.diet.dinner || day.diet.lunch_dinner || "";
+                  const lunchDinner = day.diet.lunch_dinner || (day.diet.lunch && day.diet.dinner ? `${day.diet.lunch} / ${day.diet.dinner}` : '');
+                  const wellness = day.yoga || day.wellness || '';
 
-                    {day.tip && (
-                      <div className="mb-6 flex items-start gap-3 p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100">
-                        <span className="text-xl">💡</span>
-                        <p className="text-sm text-emerald-800 font-semibold leading-relaxed">{day.tip}</p>
-                      </div>
-                    )}
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div className="space-y-6">
-                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                            <span className="mr-2">🌅</span> Morning Routine ({day.morning.time})
-                          </h5>
-                          <ul className="space-y-2">
-                            {day.morning.routine.map((r, i) => (
-                              <li key={i} className="text-gray-700 text-sm flex items-start italic">
-                                <span className="mr-2 opacity-40">•</span> {r}
-                              </li>
-                            ))}
-                          </ul>
-                          {day.morning.ingredients?.length > 0 && (
-                            <div className="mt-4 pt-4 border-t border-gray-50">
-                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
-                              <p className="text-gray-800 font-medium text-sm">{day.morning.ingredients.join(", ")}</p>
-                            </div>
-                          )}
-                          {day.morning.procedure?.length > 0 && (
-                            <div className="mt-4 pt-4 border-t border-gray-50">
-                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Procedure</p>
-                              <ol className="space-y-2">
-                                {day.morning.procedure.map((step, i) => (
-                                  <li key={i} className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
-                                    <span className="font-bold text-gray-500">{i + 1}.</span> {step.replace(/^\d+\.\s*/, '')}
-                                  </li>
-                                ))}
-                              </ol>
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                            <span className="mr-2">🧘</span> Yoga & Wellness
-                          </h5>
-                          <p className="text-gray-700 text-sm font-medium">{day.yoga}</p>
-                        </div>
+                  return (
+                    <div key={day.day} className="border-l-4 border-emerald-500 pl-6 py-2 relative">
+                      <div className="absolute -left-[9px] top-4 w-4 h-4 bg-emerald-500 rounded-full shadow-sm shadow-emerald-200"></div>
+                      <div className="mb-6">
+                        <h4 className="text-2xl font-bold text-gray-900 flex items-center">
+                          Day {day.day}: <span className="text-emerald-700 ml-2">{day.theme || day.title}</span>
+                        </h4>
                       </div>
 
-                      <div className="space-y-6">
-                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                            <span className="mr-2">🥗</span> Diet Plan
-                          </h5>
-                          <div className="space-y-3">
-                            <div>
-                              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Breakfast:</span>
-                              <p className="text-gray-700 text-sm font-medium leading-tight">{day.diet.breakfast}</p>
-                            </div>
-                            <div>
-                              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Lunch & Dinner:</span>
-                              <p className="text-gray-700 text-sm font-medium leading-tight">{day.diet.lunch} / {day.diet.dinner}</p>
-                            </div>
-                            <div className="p-2 bg-rose-50 rounded-lg">
-                              <span className="text-[10px] font-bold text-rose-400 uppercase tracking-tighter">Avoid:</span>
-                              <p className="text-rose-700 text-xs font-bold">{day.diet.avoid.join(", ")}</p>
-                            </div>
+                      {day.tip && (
+                        <div className="mb-6 flex items-start gap-3 p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100">
+                          <span className="text-xl">💡</span>
+                          <p className="text-sm text-emerald-800 font-semibold leading-relaxed">{day.tip}</p>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="space-y-6">
+                          <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                              <span className="mr-2">🌅</span> Morning Routine {morning.time ? `(${morning.time})` : ''}
+                            </h5>
+                            <ul className="space-y-2">
+                              {routineSteps.map((r, i) => (
+                                <li key={i} className="text-gray-700 text-sm flex items-start italic">
+                                  <span className="mr-2 opacity-40">•</span> {r}
+                                </li>
+                              ))}
+                            </ul>
+                            {morning.ingredients?.length > 0 && (
+                              <div className="mt-4 pt-4 border-t border-gray-50">
+                                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
+                                <p className="text-gray-800 font-medium text-sm">
+                                  {Array.isArray(morning.ingredients) ? morning.ingredients.join(", ") : morning.ingredients}
+                                </p>
+                              </div>
+                            )}
+                            {(morning.procedure?.length > 0 || morning.tips?.length > 0) && (
+                              <div className="mt-4 pt-4 border-t border-gray-50">
+                                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
+                                  {morning.procedure?.length > 0 ? 'Procedure' : 'Expert Tips'}
+                                </p>
+                                <ul className="space-y-2">
+                                  {(morning.procedure || morning.tips || []).map((step, i) => (
+                                    <li key={i} className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
+                                      <span className="mr-2 opacity-40">•</span> {step.replace(/^\d+\.\s*/, '')}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                              <span className="mr-2">🧘</span> Yoga & Wellness
+                            </h5>
+                            <p className="text-gray-700 text-sm font-medium">
+                              {Array.isArray(wellness) ? wellness.join(", ") : wellness}
+                            </p>
                           </div>
                         </div>
 
-                        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-                          <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
-                            <span className="mr-2">🌙</span> Night Routine ({day.evening.time})
-                          </h5>
-                          <ul className="space-y-2">
-                            {day.evening.routine.map((r, i) => (
-                              <li key={i} className="text-gray-700 text-sm flex items-start italic">
-                                <span className="mr-2 opacity-40">•</span> {r}
-                              </li>
-                            ))}
-                          </ul>
-                          {day.evening.ingredients?.length > 0 && (
-                            <div className="mt-4 pt-4 border-t border-gray-50">
-                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
-                              <p className="text-gray-800 font-medium text-sm">{day.evening.ingredients.join(", ")}</p>
+                        <div className="space-y-6">
+                          <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                              <span className="mr-2">🥗</span> Diet Plan
+                            </h5>
+                            <div className="space-y-3">
+                              <div>
+                                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Breakfast:</span>
+                                <p className="text-gray-700 text-sm font-medium leading-tight">{day.diet.breakfast}</p>
+                              </div>
+                              <div>
+                                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Lunch & Dinner:</span>
+                                <p className="text-gray-700 text-sm font-medium leading-tight">{lunchDinner}</p>
+                              </div>
+                              <div className="p-2 bg-rose-50 rounded-lg">
+                                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-tighter">Avoid:</span>
+                                <p className="text-rose-700 text-xs font-bold">{day.diet.avoid.join(", ")}</p>
+                              </div>
                             </div>
-                          )}
-                          {day.evening.procedure?.length > 0 && (
-                            <div className="mt-4 pt-4 border-t border-gray-50">
-                              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Procedure</p>
-                              <ol className="space-y-2">
-                                {day.evening.procedure.map((step, i) => (
-                                  <li key={i} className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
-                                    <span className="font-bold text-gray-500">{i + 1}.</span> {step.replace(/^\d+\.\s*/, '')}
-                                  </li>
-                                ))}
-                              </ol>
-                            </div>
-                          )}
+                          </div>
+
+                          <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                            <h5 className="font-bold text-emerald-600 mb-3 flex items-center">
+                              <span className="mr-2">🌙</span> Night Routine {evening.time ? `(${evening.time})` : ''}
+                            </h5>
+                            <ul className="space-y-2">
+                              {eveningSteps.map((r, i) => (
+                                <li key={i} className="text-gray-700 text-sm flex items-start italic">
+                                  <span className="mr-2 opacity-40">•</span> {r}
+                                </li>
+                              ))}
+                            </ul>
+                            {evening.ingredients?.length > 0 && (
+                              <div className="mt-4 pt-4 border-t border-gray-50">
+                                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
+                                <p className="text-gray-800 font-medium text-sm">
+                                  {Array.isArray(evening.ingredients) ? evening.ingredients.join(", ") : evening.ingredients}
+                                </p>
+                              </div>
+                            )}
+                            {(evening.procedure?.length > 0 || evening.tips?.length > 0) && (
+                              <div className="mt-4 pt-4 border-t border-gray-50">
+                                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
+                                  {evening.procedure?.length > 0 ? 'Procedure' : 'Expert Tips'}
+                                </p>
+                                <ul className="space-y-2">
+                                  {(evening.procedure || evening.tips || []).map((step, i) => (
+                                    <li key={i} className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
+                                      <span className="mr-2 opacity-40">•</span> {step.replace(/^\d+\.\s*/, '')}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="mt-16 pt-10 border-t-2 border-emerald-100 flex justify-center">
