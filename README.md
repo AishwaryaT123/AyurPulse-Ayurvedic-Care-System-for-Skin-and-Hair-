@@ -16,25 +16,6 @@ Additionally, AyurPulse bridges the gap between digital prediction and professio
 
 ---
 
-## 🏗️ Technology Stack
-
-*   **Backend Framework:** FastAPI (Python 3.11+)
-*   **Database:** MongoDB Atlas (Async querying via Motor)
-*   **AI / Machine Learning:** PyTorch (EfficientNet-B2)
-*   **Security:** Stateless JWT Authentication & Bcrypt password hashing
-*   **Frontend (Integrating):** React.js
-
----
-
-## 📖 Contributor Documentation
-
-To ensure a highly scalable and stable deployment, specific documentation guides have been written for team integration. Please read the respective guide before making any changes or pull requests to the repository:
-
-1.  **Frontend Developer Guide:** Read `frontend_requirements.md` for full Swagger-style Endpoint structures, JWT integration rules, and explicit UI workflow assignments.
-2.  **Machine Learning / Extensions Guide:** Read `backend_extension_guide.md` to map new AI features (like Hair Analysis or Chatbots) without jeopardizing the existing database stability or Core Prediction Logic.
-
----
-
 ## 🚀 Local Development Setup
 
 ### 1. Requirements
